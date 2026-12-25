@@ -8,9 +8,6 @@ The room pictures and all sounds were made for this project with the scripts in 
 
 ## MIT License (three.js, atk-software-opensource)
 
-Theme and language following are based on Omacut and the Omarchy app template,
-Copyright (c) 2026 mstfemre
-
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
 in the Software without restriction, including without limitation the rights
