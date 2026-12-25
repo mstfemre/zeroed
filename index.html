@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a1420">
+  <title>SensBul · CS2 sensitivity finder</title>
+  <link rel="icon" href="icon.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="three.min.js"></script>
+  <script defer src="core.js"></script>
+  <script defer src="arena.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body class="menu">
+  <canvas id="view"></canvas>
+  <div id="veil"></div>
+  <div id="shell">
+    <header>
+      <button id="home" class="brand"><img src="icon.svg" alt="">SensBul</button>
+      <nav>
+        <button id="play-tab">Play</button>
+        <button id="history" hidden>Results</button>
+        <button id="help">How it works</button>
+      </nav>
+      <div id="mouseCard" hidden><span id="mouseName"></span><strong id="mouseDpi"></strong></div>
+    </header>
+    <main>
+      <section id="setup">
+        <div class="left">
+          <h1>Find the sens that fits you</h1>
+          <p>Every block uses a different sens and you never know which one. In the end you see where you play best.</p>
+          <form id="settings">
+            <div class="cards">
+              <label class="field" for="sensitivity"><span>Your CS2 sens</span><input id="sensitivity" required type="text" inputmode="decimal" value="0.6" autocomplete="off"></label>
+              <div class="field"><span>eDPI</span><strong id="edpi"></strong></div>
+              <div class="field"><span>cm / 360°</span><strong id="cm"></strong></div>
+            </div>
+            <div id="dpiManual">
+              <div class="row"><label for="dpi">Mouse DPI</label><button id="measure" type="button" class="link">Measure my DPI</button></div>
+              <div id="presets" class="options">
+                <button type="button">400</button><button type="button" aria-pressed="true">800</button>
+                <button type="button">1600</button><button type="button">Other</button>
+              </div>
+              <input id="dpi" type="number" min="1" max="100000" value="800" required hidden>
+            </div>
+            <fieldset>
+              <legend>Aspect ratio</legend>
+              <div class="options">
+                <label><input name="ratio" type="radio" value="4:3" checked>4:3 stretched</label>
+                <label><input name="ratio" type="radio" value="16:9">16:9</label>
+              </div>
+            </fieldset>
+            <button id="start" class="go"><b>Start the test</b><small><span id="length">10 blocks</span>, about 1 minute each</small></button>
+          </form>
+          <small id="cs2"></small>
+          <div class="links"><button id="compare" type="button" class="link">Verify against CS2</button><button id="manual" type="button" class="link">Enter DPI by hand</button></div>
+        </div>
+        <div class="right">
+          <h2>Training</h2>
+          <div id="modes">
+            <button type="button" data-mode="grid"><img src="assets/mod_grid.jpg" alt=""><b>Gridshot</b><span>Three targets, speed and flow</span><small></small></button>
+            <button type="button" data-mode="heads"><img src="assets/mod_heads.jpg" alt=""><b>Flick</b><span>Single targets at any distance</span><small></small></button>
+            <button type="button" data-mode="micro"><img src="assets/mod_micro.jpg" alt=""><b>Micro adjust</b><span>Small targets near your aim</span><small></small></button>
+            <button type="button" data-mode="track"><img src="assets/mod_track.jpg" alt=""><b>Tracking</b><span>Follow a strafing target</span><small></small></button>
+          </div>
+          <small>45 seconds with your own sens. Does not affect the sens test.</small>
+        </div>
+      </section>
+
+      <section id="resume" class="panel compact" hidden>
+        <div class="stage" id="stage"></div>
+        <h2 id="resumeTitle"></h2>
+        <div id="dots"></div>
+        <div id="summary" hidden></div>
+        <p id="instructions"></p>
+        <button class="go" id="continue">Continue</button>
+        <button id="abandon">End the test</button>
+        <button id="leaveFree" hidden>Back to menu</button>
+      </section>
+      <section id="results" hidden>
+        <div class="row"><div class="stage" id="sample"></div><button id="back">Back to menu</button></div>
+        <div class="resultGrid">
+          <article class="panel">
+            <h2 id="recommendation">Suggested sens</h2>
+            <strong id="best"></strong><div id="range"></div>
+            <div id="sure"><span>Certainty</span><i><b id="sureBar"></b></i><span id="sureText"></span></div>
+            <button id="copy"></button>
+            <p id="verdict"></p><small id="note"></small>
+          </article>
+          <div class="panel plot">
+            <h2>Sens and performance</h2>
+            <div id="graph"></div>
+            <div class="legend"><span>Current</span><span>Suggested</span><span>Measured</span><span>80% band</span></div>
+          </div>
+        </div>
+        <div class="row next"><p id="nextText"></p><button class="go" id="next"></button></div>
+      </section>
+      <p id="warning" role="status" hidden></p>
+    </main>
+    <footer><span>Your data never leaves this computer.</span><label id="sound">Volume <input id="volume" type="range" min="0" max="100" step="5"></label><button id="reset">Reset data</button></footer>
+  </div>
+  <section id="play" hidden>
+    <div id="score"><div><strong id="points">0</strong><small>Score</small></div><div class="clock"><strong id="clock">0:00</strong><small id="block"></small></div><div><strong id="accuracy">–</strong><small>Accuracy</small></div><i><b id="bar"></b></i></div>
+    <div id="combo"></div><div id="floats"></div>
+    <div id="count"></div><div id="cue"></div><div id="arrow"></div>
+    <svg id="mark" viewBox="-14 -14 28 28"><path d="M-12-12l6 6M12-12l-6 6M-12 12l6-6M12 12l-6-6" stroke="#04141c" stroke-width="4.4"/><path d="M-12-12l6 6M12-12l-6 6M-12 12l6-6M12 12l-6-6" stroke="#fff" stroke-width="2.4"/></svg>
+    <div id="cross"></div><div id="exit">Esc · Pause</div>
+  </section>
+  <dialog id="info" class="panel">
+    <h2>How does the blind test work?</h2>
+    <p>Each block uses a different sensitivity and the app does not tell you which. That way it measures how you perform, not what you believe.</p>
+    <p>A block has three parts without a break: 16 seconds of gridshot, 26 single targets and 12 seconds of tracking. The start of each part is a warm-up and does not count. An arrow at the edge points to targets off screen.</p>
+    <p>Play the way you always do: fast, but without missing. Keep the same DPI, posture and mouse pad for the whole test.</p>
+    <p>The first round finds the rough area, later rounds narrow it down. DPI and sens are converted with the formula CS2 uses. The best sens is an estimate from your performance, so you always see its margin of error.</p>
+    <form method="dialog"><button class="go">Got it</button></form>
+  </dialog>
+  <dialog id="verify" class="panel">
+    <h2>Is it the same as CS2?</h2>
+    <p>Add <b>-condebug</b> to the CS2 launch options in Steam. On a practice map, type <b>sv_cheats 1; bind n getpos</b> in the console.</p>
+    <p>Press N, move the mouse sideways, press N again. The real turn in the game is compared here with the counts your mouse sent.</p>
+    <pre id="proof"></pre>
+    <form method="dialog"><button>Close</button></form>
+  </dialog>
+  <dialog id="calibrate" class="panel">
+    <h2>DPI measurement</h2>
+    <p>Line up the long edge of a bank card (8.56 cm) next to the mouse. Put the mouse at one end and start.</p>
+    <p>Move the mouse in a straight line to the other end and press space. Then measure in the opposite direction. There are three measurements.</p>
+    <button id="calStart" class="go">Start measuring</button>
+    <form method="dialog"><button>Cancel</button></form>
+  </dialog>
+</body>
+</html>

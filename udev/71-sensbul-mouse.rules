@@ -1,0 +1,4 @@
+# Lets the logged-in user read the DPI and raw counts of supported mice.
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0738", ATTRS{idProduct}=="a0af", TAG+="uaccess"
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="0738", ATTRS{idProduct}=="a09f", TAG+="uaccess"
