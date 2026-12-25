@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Local SensBul server: serves the page, reads the mouse and the CS2 files. 127.0.0.1 only, writes nothing."""
+"""Local Zeroed server: serves the page, reads the mouse and the CS2 files. 127.0.0.1 only, writes nothing."""
 import glob, json, os, re, subprocess, sys, threading, time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 import mouse
 
 DIR = os.path.dirname(os.path.abspath(__file__))
-PORT = int(os.environ.get("SENSBUL_PORT", "47821"))
+PORT = int(os.environ.get("ZEROED_PORT", "47821"))
 FILES = {"index.html": "text/html", "app.js": "text/javascript", "core.js": "text/javascript", "arena.js": "text/javascript",
          "three.min.js": "text/javascript", "style.css": "text/css", "icon.svg": "image/svg+xml"}
 TYPES = {".wav": "audio/wav", ".jpg": "image/jpeg", ".ttf": "font/ttf"}

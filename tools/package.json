@@ -1,5 +1,5 @@
 {
-  "name": "sensbul-three-bundle",
+  "name": "zeroed-three-bundle",
   "private": true,
   "description": "Builds ../three.min.js",
   "scripts": { "build": "esbuild entry.js --bundle --minify --format=iife --global-name=THREE --outfile=../three.min.js" },

@@ -2,7 +2,7 @@
 
 <img src="icon.svg" width="88" alt="">
 
-# SensBul
+# Zeroed
 
 **Find your best CS2 sensitivity with a blind test, not a guess.**
 
@@ -23,7 +23,7 @@ A first round has about 10 blocks and takes around 12 minutes. You can stop and 
 
 | Menu | Result |
 |---|---|
-| ![Menu](docs/menu.jpg) | ![Result page](docs/results.png) |
+| ![Menu](docs/menu.jpg) | ![Result page](docs/results.jpg) |
 
 <sub>The result shown comes from a simulated player whose best distance is 50 cm/360°.</sub>
 
@@ -45,14 +45,14 @@ In simulations with typical players, the median error was 4.6% after four rounds
 You need Linux, Python 3, `curl` and Chromium or Google Chrome. There is nothing to build and there are no packages to download.
 
 ```bash
-git clone https://github.com/mstfemre/sensbul.git
-cd sensbul
+git clone https://github.com/mstfemre/zeroed.git
+cd zeroed
 ./install.sh
 ```
 
-Then start **SensBul** from your app menu. `~/.local/bin` has to be in your `PATH` for the `sensbul` command.
+Then start **Zeroed** from your app menu. `~/.local/bin` has to be in your `PATH` for the `zeroed` command.
 
-SensBul is developed and tested on Hyprland (Omarchy). It should start on other desktops too, but only Hyprland's mouse settings are detected. Elsewhere, turn mouse acceleration off and leave the pointer speed at its default.
+Zeroed is developed and tested on Hyprland (Omarchy). It should start on other desktops too, but only Hyprland's mouse settings are detected. Elsewhere, turn mouse acceleration off and leave the pointer speed at its default.
 
 ### Supported mice
 
@@ -66,7 +66,7 @@ Any mouse works. For these, the DPI is also read automatically:
 They need permission to be read:
 
 ```bash
-sudo cp udev/71-sensbul-mouse.rules /etc/udev/rules.d/
+sudo cp udev/71-zeroed-mouse.rules /etc/udev/rules.d/
 sudo udevadm control --reload && sudo udevadm trigger
 ```
 
@@ -80,7 +80,7 @@ Gridshot, Flick, Micro adjust and Tracking: 45 seconds each, with your own sens.
 
 ## Privacy
 
-Everything runs on your computer. A small server listens on `127.0.0.1` only, and your results stay in `~/.local/share/sensbul`.
+Everything runs on your computer. A small server listens on `127.0.0.1` only, and your results stay in `~/.local/share/zeroed`.
 
 ## Development
 
@@ -105,4 +105,4 @@ Two findings that may save you time if you build something similar with Chromium
 
 [MIT](LICENSE). Third-party parts are listed in [THIRD-PARTY.md](THIRD-PARTY.md).
 
-SensBul is an independent project and is not affiliated with Valve. Counter-Strike and CS2 are trademarks of Valve Corporation.
+Zeroed is an independent project and is not affiliated with Valve. Counter-Strike and CS2 are trademarks of Valve Corporation.

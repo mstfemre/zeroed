@@ -5,7 +5,7 @@
   const $ = id => document.getElementById(id);
   const params = new URLSearchParams(location.hash.slice(1));
   const testing = params.has('test');
-  const KEY = 'sensbul:v2';
+  const KEY = 'zeroed:v2';
   const RAD = Math.PI / 180;
   const FOV = 73.74;
   const clamp = (x, lo, hi) => Math.max(lo, Math.min(hi, x));
@@ -25,6 +25,11 @@
     $('warning').hidden = !$('warning').textContent;
   }
   try {
+    const old = localStorage.getItem('sensbul:v2'); // the app's first name
+    if (old) {
+      if (!localStorage.getItem(KEY)) localStorage.setItem(KEY, old);
+      localStorage.removeItem('sensbul:v2');
+    }
     const saved = JSON.parse(localStorage.getItem(KEY));
     if (saved?.settings && Array.isArray(saved.sessions)) data = { ...defaults(), ...saved };
   } catch { storageError = true; }
@@ -171,7 +176,7 @@
       $('proof').textContent = samples.length ? samples.slice(-4).map(({ counts, yaw }) => {
         const expected = counts * wanted;
         const turned = yaw + 360 * Math.round((expected - yaw) / 360);
-        return 'CS2 ' + fmt(turned) + '°  ·  SensBul ' + fmt(expected) + '°  ·  match ' + fmt(100 - Math.abs(turned / expected - 1) * 100) + '%';
+        return 'CS2 ' + fmt(turned) + '°  ·  Zeroed ' + fmt(expected) + '°  ·  match ' + fmt(100 - Math.abs(turned / expected - 1) * 100) + '%';
       }).join('\n') : status?.proof.log ? 'getpos received. Move the mouse sideways and press N again.' : 'Waiting for the CS2 console…';
     };
     show();

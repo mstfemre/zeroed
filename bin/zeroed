@@ -1,5 +1,5 @@
 #!/bin/bash
-# Starts the local server and opens SensBul in its own Chromium window.
+# Starts the local server and opens Zeroed in its own Chromium window.
 # - X11 mode: in Wayland mode Chromium loses pointer-lock movement. In X11 mode nothing is lost, but Hyprland's
 #   input:sensitivity multiplier is applied; the server reports it and the page divides it out.
 # - BatterySaverModeFollowsSystemPowerSaver is off: with a power-saver profile Chromium caps every page at 30 FPS.
@@ -13,6 +13,9 @@ if ! curl -fs -o /dev/null -m 1 "$url"; then
   trap 'kill $server 2>/dev/null' EXIT
   for _ in {1..40}; do curl -fs -o /dev/null -m 1 "$url" && break; sleep .1; done
 fi
-"$browser" --user-data-dir="${XDG_DATA_HOME:-$HOME/.local/share}/sensbul" --ozone-platform=x11 --disable-extensions \
+data="${XDG_DATA_HOME:-$HOME/.local/share}"
+# Keeps results saved under the app's first name.
+if [[ -d $data/sensbul && ! -e $data/zeroed ]]; then mv "$data/sensbul" "$data/zeroed"; fi
+"$browser" --user-data-dir="$data/zeroed" --ozone-platform=x11 --disable-extensions \
   --disable-features=BatterySaverModeFollowsSystemPowerSaver --no-first-run --no-default-browser-check \
   --password-store=basic --app="$url" >/dev/null 2>&1
