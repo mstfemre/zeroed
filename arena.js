@@ -78,7 +78,7 @@
       scene.add(t.mesh, t.shadow);
       return t;
     }
-    const live = [], spare = [], byId = new Map(), shotIds = new Set();
+    const live = [], spare = [], byId = new Map();
     function place(t, yaw, pitch) {
       const a = yaw * RAD, p = pitch * RAD;
       t.mesh.position.set(Math.cos(p) * Math.sin(a), Math.sin(p), -Math.cos(p) * Math.cos(a)).multiplyScalar(DISTANCE);
@@ -97,7 +97,6 @@
         t.mesh.visible = t.shadow.visible = false;
         spare.push(t);
       }
-      shotIds.clear();
       for (const item of list) {
         let t = byId.get(item.id);
         if (!t) {

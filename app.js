@@ -107,18 +107,20 @@
     try {
       const status = await api('dpi');
       if (status.mouse?.dpi) mouse = status.mouse;
+      else if (status.mice === 0) mouse = null;
       if (!active) GAIN = status.gain || 1;   // never change the scale inside a block
       return status;
     } catch { return null; }
   }
   // The DPI button on the mouse can change the stage at any time, so keep reading while the menu is open.
-  let polled = 0;
+  let polled = 0, polling = false;
   setInterval(async () => {
-    if (state.phase !== 'setup' || active || document.hidden) return;
+    if (state.phase !== 'setup' || active || document.hidden || polling) return;
     if (mouse?.dpi && Date.now() - polled < 3000) return;   // a sleeping mouse answers as soon as it moves
     polled = Date.now();
     const before = mouse?.dpi;
-    await refresh();
+    polling = true;
+    try { await refresh(); } finally { polling = false; }
     if (state.phase === 'setup' && mouse?.dpi !== before) showMouse();
   }, 700);
 
@@ -223,6 +225,7 @@
   const busy = () => Boolean(requested || active);
   function begin(stage, settings) {
     if (busy()) return;
+    if (data.pending) return resumeScreen('paused');
     const candidates = stage === 1 ? Core.makeCandidates(settings) : Core.refineCandidates(result, settings);
     const schedule = Core.makeSchedule(candidates, 2, Core.rng(seed()));
     data.settings = settings;
@@ -893,7 +896,11 @@
     state.phase = 'checking';
     clearInterval(timer);
     clearInterval(sampler);
-    if (!testing) await sample(list);
+    if (!testing) {
+      const last = [];
+      await Promise.race([sample(last), new Promise(resolve => setTimeout(resolve, 1000))]);
+      list.push(...last);
+    }
     if (!active || attempt !== lockAttempt) return;   // paused or restarted while waiting
     const notes = summary();
     block.frame = frames.sort((a, b) => a - b)[frames.length >> 1] || 0;

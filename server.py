@@ -70,6 +70,8 @@ def watch_cs2():
                 continue
             st = os.stat(path)
             if f is None or st.st_size < size or st.st_ino != inode:
+                if f:
+                    f.close()
                 f = open(path, errors="replace")
                 previous = None
                 if first:
@@ -86,8 +88,12 @@ def watch_cs2():
                     counts = x - previous[1]
                     proof["samples"] = (proof["samples"] + [{"counts": counts, "yaw": round((previous[0] - yaw) % 360, 4)}])[-10:]
                 previous = (yaw, x, m)
-        except OSError:
+        except OSError as e:
+            if f:
+                f.close()
             f = None
+            if isinstance(e, FileNotFoundError):
+                path = None
             time.sleep(1)
 
 
